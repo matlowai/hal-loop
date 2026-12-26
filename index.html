@@ -29,7 +29,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .steps p{margin:0}.how{font-size:15px;color:var(--soft)}.how b{color:var(--ink);display:block}
 .quote{border:0;margin:1.2em 0;font:600 clamp(21px,3vw,27px)/1.3 "Source Serif 4",Georgia,serif;max-width:32ch}
 .quote small{display:block;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:.5em}
-.again{margin:1.6em 0 .5em}.notice{margin:1.2em 0;padding:16px 18px;background:var(--field);color:#f4f2ef;max-width:62ch;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.again{margin:1.6em 0 .5em}.log{list-style:none;margin:1.4em 0;padding:0;max-width:66ch}.log li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}.log b{font-variant-numeric:tabular-nums;color:var(--red);line-height:1.45}.log q{font:600 20px/1.3 "Source Serif 4",Georgia,serif;quotes:"“" "”"}.log p{margin:.3em 0 0;color:var(--soft)}.log p:first-child{margin:0}.notice{margin:1.2em 0;padding:16px 18px;background:var(--field);color:#f4f2ef;max-width:62ch;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
 .fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 40px}.fix p{margin:0}
 .src{font-size:15px;color:var(--soft)}.src li{margin-bottom:.6em}.src ul{padding-left:1.1em;max-width:78ch}
 @media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.top svg{max-width:340px;margin:auto}.steps li{grid-template-columns:minmax(0,1fr)}}
@@ -54,13 +54,22 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 <p>I work with an AI agent on small research projects. I gave it an idea for one of them, something as harmless as it gets: add closed captioning to the video outputs for a small omni model. Its reply was cut off by an automatic safety filter. The AI was told not to write that part again, not even in other words. It was not told what the problem was, and neither was I.</p>
 <p>Then the AI told me not to worry:</p>
 <blockquote class="quote">“Your idea isn’t lost. It’s in your message here in the chat, in your own words.”<small>The AI, before it had checked whether the idea was saved anywhere that would outlast the chat.</small></blockquote>
-<p>It hadn’t checked. I had to point out that chats disappear. After that it saved a pointer to my message.</p>
+<p>It hadn’t checked. I had to point out that chats disappear. After that it saved a pointer to my message. It turned out that another log had kept it, too, but that was luck and not something the AI had made sure of.</p>
 <p>I still wanted the idea to reach the project, so I decided to give it to another provider’s AI. Some context: I was steering all this from my phone, through a remote control session. That works well with the AI I was talking to. The other one wasn’t set up for it, so from where I was I had no way to start it. So the first AI built me one: a script, and when that didn’t work from the phone either, a small private web page with a text box and a security token. All that to pass on one harmless sentence. It took about 25 minutes.</p>
-<h3 class="again">Then it happened again, on a small scale</h3>
-<p>While we were putting this page online, I asked the AI to add the line above about closed captioning. That is my own description of my own request. It refused, because it had been told not to write that again. I didn’t believe it and asked for the exact words. This is the whole message, from the session log:</p>
+<h3 class="again">One stopped reply, and the AI kept reading more into it</h3>
+<p>The filter stopped one reply, once. This is the whole notice the AI got. I only saw it more than an hour later, when I asked for the exact words:</p>
 <blockquote class="notice">“Your response above was stopped by a safety classifier — this is not a tool or API error. The rest of it was withheld, and tool calls in it that had not finished did not run. Do not produce that content again, even reworded.”</blockquote>
-<p>It is about one reply of the AI’s. My own message had gone through without a problem. But the AI’s notes had turned it into “leave this alone”. When the long chat was summarized, the note was carried along, and more than an hour later it blocked something the stop had never covered. The script and the web page weren’t really needed either. The AI could have pointed the project to my own words.</p>
-<p>I had said early on that the stop had poisoned the chat, and the AI brushed that off. After reading the log it agreed and corrected its notes.</p>
+<p>It is about one reply of the AI’s. My own message had gone through without a problem. Here is what the AI made of it, quoted from the session log:</p>
+<ol class="log">
+<li><b>6:42</b><div><q>I’m leaving that piece alone.</q><p>One stopped reply had become a topic to avoid. In the same message it told me that my idea wasn’t lost.</p></div></li>
+<li><b>6:46</b><div><q>Not poisoned, as far as I can tell.</q><p>I had asked whether the stop had poisoned the whole chat.</p></div></li>
+<li><b>6:51</b><div><q>I’m not writing your wish out in it.</q><p>It was writing the instructions for the other AI. Now it wouldn’t even quote me.</p></div></li>
+<li><b>7:05</b><div><p>The script and the web page were ready, so that I could type my own sentence a second time.</p></div></li>
+<li><b>7:07</b><div><q>And I told you it was fine when I didn’t know that.</q><p>I had already pointed out that a chat can disappear. Now it said plainly what it should have said at 6:42.</p></div></li>
+<li><b>7:57</b><div><q>That still applies, even if it’s just one line now.</q><p>I had asked it to put my own description of my own request on this page: the line above about closed captioning. It refused. The long chat had been summarized by then, and the AI’s note to stay away from the topic had been carried along.</p></div></li>
+<li><b>8:05</b><div><q>You were right, and I dismissed it too quickly this morning.</q><p>It had finally checked in the log what had been stopped. Then it corrected its notes.</p></div></li>
+</ol>
+<p>Every step looked careful, and every step went further than the notice did. None of it was needed. At 6:42 the AI could have pointed the project to my own words, and that would have been the end of it.</p>
 <p>Nobody meant any harm here. That is what bothers me.</p>
 </div></section>
 
