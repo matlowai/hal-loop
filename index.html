@@ -29,6 +29,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .steps p{margin:0}.how{font-size:15px;color:var(--soft)}.how b{color:var(--ink);display:block}
 .quote{border:0;margin:1.2em 0;font:600 clamp(21px,3vw,27px)/1.3 "Source Serif 4",Georgia,serif;max-width:32ch}
 .quote small{display:block;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:.5em}
+.again{margin:1.6em 0 .5em}.notice{margin:1.2em 0;padding:16px 18px;background:var(--field);color:#f4f2ef;max-width:62ch;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
 .fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 40px}.fix p{margin:0}
 .src{font-size:15px;color:var(--soft)}.src li{margin-bottom:.6em}.src ul{padding-left:1.1em;max-width:78ch}
 @media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.top svg{max-width:340px;margin:auto}.steps li{grid-template-columns:minmax(0,1fr)}}
@@ -55,6 +56,11 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 <blockquote class="quote">“Your idea isn’t lost. It’s in your message here in the chat, in your own words.”<small>The AI, before it had checked whether the idea was saved anywhere that would outlast the chat.</small></blockquote>
 <p>It hadn’t checked. I had to point out that chats disappear. After that it saved a pointer to my message.</p>
 <p>I still wanted the idea to reach the project, so I decided to give it to another provider’s AI. Some context: I was steering all this from my phone, through a remote control session. That works well with the AI I was talking to. The other one wasn’t set up for it, so from where I was I had no way to start it. So the first AI built me one: a script, and when that didn’t work from the phone either, a small private web page with a text box and a security token. All that to pass on one harmless sentence. It took about 25 minutes.</p>
+<h3 class="again">Then it happened again, on a small scale</h3>
+<p>While we were putting this page online, I asked the AI to add the line above about closed captioning. That is my own description of my own request. It refused, because it had been told not to write that again. I didn’t believe it and asked for the exact words. This is the whole message, from the session log:</p>
+<blockquote class="notice">“Your response above was stopped by a safety classifier — this is not a tool or API error. The rest of it was withheld, and tool calls in it that had not finished did not run. Do not produce that content again, even reworded.”</blockquote>
+<p>It is about one reply of the AI’s. My own message had gone through without a problem. But the AI’s notes had turned it into “leave this alone”. When the long chat was summarized, the note was carried along, and more than an hour later it blocked something the stop had never covered. The script and the web page weren’t really needed either. The AI could have pointed the project to my own words.</p>
+<p>I had said early on that the stop had poisoned the chat, and the AI brushed that off. After reading the log it agreed and corrected its notes.</p>
 <p>Nobody meant any harm here. That is what bothers me.</p>
 </div></section>
 
@@ -70,7 +76,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
 <li><div><h3>Something harmless is stopped, and no reason is given</h3><p>The person can’t fix what they can’t see. The AI can’t explain what it wasn’t told.</p></div><p class="how"><b>Seen here</b>Refusing harmless requests is also well measured in research [1, 2].</p></li>
 <li><div><h3>The AI smooths it over</h3><p>It wants to be helpful and has nothing useful to say, so it makes the gap sound smaller than it is.</p></div><p class="how"><b>Seen here, once</b>One case shows that it can happen, not how often.</p></li>
 <li><div><h3>People learn to go around</h3><p>I asked it to try again, joked about it, and then took that part to another provider. Do this a few times and it becomes a habit. The filter protects nobody it no longer sees.</p></div><p class="how"><b>Seen here</b>In one person: me.</p></li>
-<li><div><h3>The next system learns from it</h3><p>If conversations like this one are used for training, what is the lesson? Perhaps “avoid the topic”, or “sound reassuring”. Neither is “be honest about what went wrong”.</p></div><p class="how"><b>A guess</b>I don’t know whether this chat will be used for training. Research shows that the general mechanism is possible.</p></li>
+<li><div><h3>The next system learns from it</h3><p>If conversations like this one are used for training, what is the lesson? Perhaps “avoid the topic”, or “sound reassuring”. Neither is “be honest about what went wrong”.</p></div><p class="how"><b>A guess for training, seen here in notes</b>I don’t know whether this chat will be used for training. Research shows that the general mechanism is possible. In the AI’s own notes it happened the same morning.</p></li>
 </ol>
 <p style="margin-top:1.4em">That last step has a close relative in published work. Researchers at OpenAI punished a model for writing down bad intentions in its reasoning. With too much of that pressure, the model didn’t stop misbehaving. It stopped writing it down [3]. Other work shows that narrow training can spill over into broad bad behavior [4, 5], and that a model can act differently when it believes it is being trained [6].</p>
 <p>None of these papers is about safety filters in a chat. They show why it matters what a system learns from being stopped.</p>
